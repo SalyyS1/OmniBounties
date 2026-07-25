@@ -1,0 +1,14 @@
+.gradle/
+build/
+bin/
+.kotlin/
+.idea/
+.vscode/
+*.iml
+out/
+
+target/
+.claude/
+*.log
+.DS_Store
+dist/

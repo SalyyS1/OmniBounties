@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniBounties — Rotating Hunt Contracts for Paper RPG</title>
+<style>
+  :root{
+    --bg:#0d120f;--surface:#141c17;--surface2:#1a241e;--ink:#f0eadc;--muted:#a9b4a8;
+    --line:rgba(215,226,207,.14);--amber:#f3b562;--cyan:#74d8d0;--coral:#ec806c;
+    --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI","Trebuchet MS",sans-serif;--mono:"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);font:16px/1.65 var(--sans);
+    background:radial-gradient(circle at 84% 6%,rgba(116,216,208,.12),transparent 26rem),radial-gradient(circle at 4% 18%,rgba(243,181,98,.09),transparent 28rem),linear-gradient(135deg,#0b100d,var(--bg) 52%,#101912)}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px}
+  .mark{width:34px;height:34px;display:grid;place-items:center;background:var(--amber);color:var(--bg);font:700 15px/1 var(--mono);clip-path:polygon(50% 0,100% 25%,88% 82%,50% 100%,12% 82%,0 25%)}
+  .brand b{font:700 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+  nav a{margin-left:18px;color:var(--muted);font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+  .hero{padding:72px 0 48px}
+  .kicker{color:var(--amber);font:700 11px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+  h1{font:500 clamp(44px,7vw,88px)/.95 var(--serif);letter-spacing:-.04em;margin:16px 0 20px}
+  h1 em{color:var(--amber);font-style:italic}
+  .lede{max-width:640px;color:#c2cbbc;font-size:19px;margin-bottom:28px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{border:1px solid var(--line);padding:6px 12px;font:600 11px/1 var(--mono);color:var(--muted)}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font:500 clamp(28px,4vw,44px)/1 var(--serif);letter-spacing:-.03em;margin:0 0 24px}
+  h3{font:600 18px/1.2 var(--sans);margin:28px 0 10px;color:var(--amber)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{border:1px solid var(--line);background:var(--surface);padding:22px}
+  .card h4{margin:0 0 8px;font:600 15px/1.2 var(--sans);color:var(--cyan)}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  pre{background:#0a0e0b;border:1px solid var(--line);padding:16px;overflow:auto;font:13px/1.5 var(--mono);color:#d7e2cf}
+  code{font:13px/1.4 var(--mono);color:var(--amber)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--amber);font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+  td code{color:var(--cyan)}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  ul{color:var(--muted)}li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="mark">B</span><b>OmniBounties</b></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#commands">Commands</a>
+      <a href="#config">Config</a>
+      <a href="CHANGELOG.md">Changelog</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">SalyVn · Paper RPG Suite</div>
+    <h1>Rotating <em>hunt contracts</em> that keep players logging in.</h1>
+    <p class="lede">OmniBounties hands every player a fresh, weighted set of daily &amp; weekly objectives — kill mobs, hunt MythicMobs bosses, mine, fish, craft — with configurable rewards, a clean GUI board, and full Folia support.</p>
+    <div class="badges">
+      <span class="badge">Paper 1.21.11</span>
+      <span class="badge">Folia-ready</span>
+      <span class="badge">MythicMobs optional</span>
+      <span class="badge">Vault optional</span>
+      <span class="badge">Kotlin</span>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h4>Weighted rotation</h4><p>Each player draws a random daily &amp; weekly subset from your bounty pool using per-bounty weights. Windows refresh automatically.</p></div>
+      <div class="card"><h4>Six objective types</h4><p>KILL_MOB, KILL_MYTHIC, KILL_PLAYER, BREAK_BLOCK, FISH, CRAFT — with wildcard <code>*</code> targets.</p></div>
+      <div class="card"><h4>MythicMobs native</h4><p>Track kills by MythicMobs internal mob id when the plugin is present. Soft dependency — degrades gracefully.</p></div>
+      <div class="card"><h4>Flexible rewards</h4><p>Console commands (<code>%player%</code>), Vault money, and vanilla XP per bounty. Mix and match.</p></div>
+      <div class="card"><h4>GUI board</h4><p>A read-only bounty board built on Triumph GUI. Click a completed bounty to claim.</p></div>
+      <div class="card"><h4>Thread-safe persistence</h4><p>Per-player YAML with a concurrent cache, periodic autosave, and save-on-quit.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Installation</h2>
+    <ol style="color:var(--muted)">
+      <li>Drop <code>OmniBounties-x.y.z.jar</code> into your server's <code>plugins/</code> folder.</li>
+      <li>Start the server once to generate <code>plugins/OmniBounties/config.yml</code>.</li>
+      <li>Edit your bounty pool, then run <code>/bounty reload</code>.</li>
+    </ol>
+    <h3>Optional soft dependencies</h3>
+    <ul>
+      <li><b>MythicMobs</b> — enables <code>KILL_MYTHIC</code> objectives.</li>
+      <li><b>Vault</b> — enables <code>rewards.money</code>.</li>
+    </ul>
+  </section>
+
+  <section id="commands">
+    <h2>Commands &amp; permissions</h2>
+    <table>
+      <tr><th>Command</th><th>Description</th><th>Permission</th></tr>
+      <tr><td><code>/bounty</code></td><td>Open the bounty board GUI</td><td><code>omnibounties.use</code></td></tr>
+      <tr><td><code>/bounty claim</code></td><td>Claim all completed bounties</td><td><code>omnibounties.use</code></td></tr>
+      <tr><td><code>/bounty reload</code></td><td>Reload config</td><td><code>omnibounties.admin</code></td></tr>
+    </table>
+    <p style="color:var(--muted)">Alias: <code>/bounties</code>.</p>
+  </section>
+
+  <section id="config">
+    <h2>Configuration</h2>
+    <p style="color:var(--muted)">A trimmed example — every field is optional and falls back to a sensible default.</p>
+    <pre>rotation:
+  daily-count: 3      # bounties drawn per player per day
+  weekly-count: 2     # bounties drawn per player per week
+
+economy:
+  enabled: true       # requires Vault
+
+bounties:
+  slay_zombies:
+    name: "&aSlay the Restless"
+    objective: KILL_MOB
+    target: ZOMBIE      # vanilla EntityType, or "*" for any
+    amount: 25
+    rotation: DAILY
+    weight: 5
+    lore:
+      - "Cull 25 zombies from the overworld."
+    rewards:
+      money: 250.0
+      xp: 100
+      commands:
+        - "give %player% diamond 2"
+
+  hunt_boss:
+    name: "&cThe Ashen Wyrm"
+    objective: KILL_MYTHIC
+    target: AshenWyrm    # MythicMobs internal id
+    amount: 1
+    rotation: WEEKLY
+    weight: 1
+    lore:
+      - "Fell the weekly world boss."
+    rewards:
+      money: 5000.0
+      commands:
+        - "crate key %player% mythic 1"</pre>
+    <h3>Objective reference</h3>
+    <table>
+      <tr><th>Objective</th><th>Target key</th></tr>
+      <tr><td><code>KILL_MOB</code></td><td>Vanilla <code>EntityType</code> name, or <code>*</code></td></tr>
+      <tr><td><code>KILL_MYTHIC</code></td><td>MythicMobs internal mob id</td></tr>
+      <tr><td><code>KILL_PLAYER</code></td><td><code>*</code> (any PvP kill)</td></tr>
+      <tr><td><code>BREAK_BLOCK</code></td><td><code>Material</code> name, or <code>*</code></td></tr>
+      <tr><td><code>FISH</code></td><td><code>Material</code> name, or <code>*</code></td></tr>
+      <tr><td><code>CRAFT</code></td><td><code>Material</code> name, or <code>*</code></td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <div class="wrap" style="width:auto;margin:0">
+      OmniBounties · part of the SalyVn OmniBundle RPG suite · Paper 1.21.11 · <a href="CHANGELOG.md">Changelog</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

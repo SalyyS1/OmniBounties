@@ -1,0 +1,30 @@
+name: OmniBounties
+version: ${version}
+main: com.salyvn.omnibounties.OmniBountiesPlugin
+api-version: "1.21"
+author: OmniSMP
+description: Rotating daily and weekly hunt, gather, fish, and craft contracts for Paper, Purpur, and Folia 1.21+.
+folia-supported: true
+
+dependencies:
+  server:
+    MMOItems:
+      load: BEFORE
+      required: false
+    MythicMobs:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+
+permissions:
+  omnibounties.admin:
+    description: Open admin control GUI, force-rotate pools, test claims, and reload configuration
+    default: op
+  omnibounties.use:
+    description: Open bounty contract board, view version info, and claim rewards
+    default: true

@@ -1,0 +1,246 @@
+# OmniBounties configuration
+# Rotating daily and weekly contracts for Paper, Purpur, and Folia 1.21+.
+# Reload live with /bounty reload or via /bounty admin.
+
+rotation:
+  # Number of DAILY contracts assigned per player per rotation window.
+  daily-count: 3
+  # Number of WEEKLY contracts assigned per player per rotation window.
+  weekly-count: 2
+  # Rotation durations (hours for daily, days for weekly).
+  daily-hours: 24
+  weekly-days: 7
+
+economy:
+  # Requires Vault + an economy provider. If absent or false, money rewards are skipped.
+  enabled: true
+
+update-checker:
+  enabled: true
+  modrinth-slug: "omnibounties"
+  spigot-resource-id: ""
+
+gui:
+  board:
+    title: "&8OmniBounties - Contract Board"
+    rows: 5
+    filler-material: GRAY_STAINED_GLASS_PANE
+    info-slot: 4
+    daily-header-slot: 10
+    daily-slots: [11, 12, 13, 14, 15, 16]
+    weekly-header-slot: 28
+    weekly-slots: [29, 30, 31, 32, 33, 34]
+    claim-all-slot: 40
+    admin-slot: 44
+    close-slot: 36
+    completed-material: LIME_DYE
+    claimed-material: GRAY_DYE
+    progress-bar-width: 10
+    objective-icons:
+      KILL_MOB: IRON_SWORD
+      KILL_MYTHIC: NETHERITE_SWORD
+      KILL_PLAYER: DIAMOND_SWORD
+      BREAK_BLOCK: IRON_PICKAXE
+      FISH: FISHING_ROD
+      CRAFT: CRAFTING_TABLE
+  admin:
+    title: "&8OmniBounties - Admin Panel"
+    rows: 4
+    filler-material: BLACK_STAINED_GLASS_PANE
+    rotate-daily-slot: 11
+    rotate-weekly-slot: 12
+    sample-progress-slot: 13
+    claim-test-slot: 14
+    reload-slot: 15
+    status-slot: 22
+    back-slot: 31
+
+# Contract definitions.
+# objective: KILL_MOB | KILL_MYTHIC | KILL_PLAYER | BREAK_BLOCK | FISH | CRAFT
+# target: vanilla EntityType, MythicMobs internal id, Material name, or "*" (any)
+# rotation: DAILY | WEEKLY   weight: relative weighted-draw chance
+bounties:
+  daily_zombie_cull:
+    name: "&aZombie Cull"
+    objective: KILL_MOB
+    target: ZOMBIE
+    amount: 25
+    rotation: DAILY
+    weight: 10
+    lore:
+      - "Clear wandering zombies around town borders."
+    rewards:
+      money: 250.0
+      xp: 45
+      commands: []
+
+  daily_skeleton_sweep:
+    name: "&fSkeleton Sweep"
+    objective: KILL_MOB
+    target: SKELETON
+    amount: 20
+    rotation: DAILY
+    weight: 10
+    lore:
+      - "Hunt down skeletal archers in nearby caves."
+    rewards:
+      money: 240.0
+      xp: 40
+      commands: []
+
+  daily_creeper_clearance:
+    name: "&2Creeper Clearance"
+    objective: KILL_MOB
+    target: CREEPER
+    amount: 12
+    rotation: DAILY
+    weight: 8
+    lore:
+      - "Neutralize creepers before they damage roads."
+    rewards:
+      money: 300.0
+      xp: 55
+      commands: []
+
+  daily_iron_harvest:
+    name: "&bIron Ore Run"
+    objective: BREAK_BLOCK
+    target: IRON_ORE
+    amount: 24
+    rotation: DAILY
+    weight: 9
+    lore:
+      - "Mine fresh iron ore veins for the guild forge."
+    rewards:
+      money: 220.0
+      xp: 35
+      commands: []
+
+  daily_deepslate_miner:
+    name: "&7Deepslate Coal Extraction"
+    objective: BREAK_BLOCK
+    target: COAL_ORE
+    amount: 32
+    rotation: DAILY
+    weight: 8
+    lore:
+      - "Supply coal ore to keep the furnaces burning."
+    rewards:
+      money: 190.0
+      xp: 30
+      commands: []
+
+  daily_angler_catch:
+    name: "&3River Angler"
+    objective: FISH
+    target: "*"
+    amount: 10
+    rotation: DAILY
+    weight: 7
+    lore:
+      - "Reel in 10 fresh catches from any body of water."
+    rewards:
+      money: 180.0
+      xp: 30
+      commands: []
+
+  daily_workshop_craft:
+    name: "&eGuild Quartermaster"
+    objective: CRAFT
+    target: "*"
+    amount: 16
+    rotation: DAILY
+    weight: 8
+    lore:
+      - "Craft 16 supplies at any crafting bench."
+    rewards:
+      money: 200.0
+      xp: 35
+      commands: []
+
+  weekly_boss_hunt:
+    name: "&6&lSkeletal King Hunt"
+    objective: KILL_MYTHIC
+    target: SkeletalKing
+    amount: 3
+    rotation: WEEKLY
+    weight: 10
+    lore:
+      - "Defeat the Skeletal King three times."
+      - "&7(Requires MythicMobs)"
+    rewards:
+      money: 2200.0
+      xp: 350
+      commands:
+        - "say %player% completed the Skeletal King Hunt contract!"
+
+  weekly_mythic_slayer:
+    name: "&c&lMythic Slayer"
+    objective: KILL_MYTHIC
+    target: "*"
+    amount: 15
+    rotation: WEEKLY
+    weight: 9
+    lore:
+      - "Slay 15 MythicMobs creatures of any kind."
+      - "&7(Requires MythicMobs)"
+    rewards:
+      money: 1800.0
+      xp: 280
+      commands: []
+
+  weekly_enderman_pursuit:
+    name: "&5&lVoid Stalker"
+    objective: KILL_MOB
+    target: ENDERMAN
+    amount: 30
+    rotation: WEEKLY
+    weight: 10
+    lore:
+      - "Track and eliminate 30 Endermen across the server."
+    rewards:
+      money: 1600.0
+      xp: 260
+      commands: []
+
+  weekly_diamond_expedition:
+    name: "&b&lDeep Vein Expedition"
+    objective: BREAK_BLOCK
+    target: DEEPSLATE_DIAMOND_ORE
+    amount: 16
+    rotation: WEEKLY
+    weight: 9
+    lore:
+      - "Excavate 16 deepslate diamond ore blocks."
+    rewards:
+      money: 1750.0
+      xp: 280
+      commands: []
+
+  weekly_master_artisan:
+    name: "&d&lMaster Artisan"
+    objective: CRAFT
+    target: "*"
+    amount: 64
+    rotation: WEEKLY
+    weight: 9
+    lore:
+      - "Craft 64 items of any type for guild stockpiles."
+    rewards:
+      money: 1200.0
+      xp: 220
+      commands: []
+
+  weekly_deep_sea_angler:
+    name: "&3&lDeep Sea Angler"
+    objective: FISH
+    target: "*"
+    amount: 40
+    rotation: WEEKLY
+    weight: 8
+    lore:
+      - "Catch 40 fish or treasures across your travels."
+    rewards:
+      money: 1300.0
+      xp: 240
+      commands: []
